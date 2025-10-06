@@ -1,0 +1,54 @@
+{
+  "name": "@nervos/graphql-schema",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "npm run clean && npm run codegen && tsc && cp src/typedefs/*.graphql dist/typedefs/",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "codegen": "graphql-codegen --config codegen.yml",
+    "codegen:watch": "graphql-codegen --config codegen.yml --watch",
+    "validate": "tsx scripts/validate-schema.ts",
+    "lint": "eslint . --ext .ts,.js",
+    "lint:fix": "eslint . --ext .ts --fix"
+  },
+  "dependencies": {
+    "@arunify/logger": "^0.0.3",
+    "@graphql-tools/load-files": "^7.0.1",
+    "@graphql-tools/merge": "^9.1.1",
+    "@nervos/shared": "workspace:*",
+    "graphql": "^16.8.1",
+    "graphql-scalars": "^1.23.0"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^5.0.2",
+    "@graphql-codegen/typescript": "^4.0.6",
+    "@graphql-codegen/typescript-resolvers": "^4.0.6",
+    "typescript": "^5.3.0"
+  },
+  "peerDependencies": {
+    "graphql": "^16.8.1"
+  },
+  "files": [
+    "dist",
+    "src/typedefs/**/*.graphql",
+    "src/generated"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./typedefs": {
+      "import": "./dist/typedefs/index.js",
+      "types": "./dist/typedefs/index.d.ts"
+    },
+    "./generated/*": {
+      "import": "./dist/generated/*.js",
+      "types": "./dist/generated/*.d.ts"
+    }
+  }
+}

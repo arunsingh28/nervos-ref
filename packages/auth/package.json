@@ -1,0 +1,36 @@
+{
+  "name": "@nervos/auth",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@arunify/logger": "^0.0.4",
+    "@nervos/shared": "workspace:^",
+    "@keycloak/keycloak-admin-client": "^26.3.4",
+    "fastify": "^4.29.1",
+    "jsonwebtoken": "^9.0.2",
+    "jwks-client": "^2.0.5",
+    "jwks-rsa": "^3.2.0",
+    "keycloak-admin": "^1.14.22",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "typescript": "^5.9.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "axios": "^1.12.0"
+    }
+  }
+}

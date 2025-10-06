@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "extra_config": {
+    "security/jwt": {
+      "alg": "RS256",
+      "jwk-url": "http://nervos-keycloak:8080/realms/master/protocol/openid-connect/certs",
+      "disable_jwk_security": false,
+      "roles_key": "roles",
+      "roles": ["admin", "user"]
+    },
+    "telemetry/logging": {
+      "level": "DEBUG",
+      "prefix": "[KRAKEND]",
+      "stdout": true
+    }
+  },
+  "endpoints": [
+    {
+      "endpoint": "/auth",
+      "backend": [
+        {
+          "url_pattern": "/",
+          "host": ["http://nervos-auth:3000"]
+        }
+      ]
+    },
+    {
+      "endpoint": "/graphql",
+      "backend": [
+        {
+          "url_pattern": "/graphql",
+          "host": ["http://nervos-graphql:4000"]
+        }
+      ]
+    }
+  ]
+}

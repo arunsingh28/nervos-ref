@@ -1,0 +1,86 @@
+type User {
+  id: ID!
+  email: String!
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  role: Role!
+  status: UserStatus!
+  timezone: String!
+  locale: String!
+  avatarUrl: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  lastLoginAt: DateTime
+  emailVerifiedAt: DateTime
+}
+
+# CONSOLIDATED ROLE ENUM - Use this everywhere instead of UserRole and CompanyRole
+enum Role {
+  SUPER_ADMIN
+  COMPANY_ADMIN
+  VIEWER
+  CANDIDATE
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  PENDING_VERIFICATION
+  EMAIL_UNVERIFIED
+}
+
+input CreateUserInput {
+  email: String!
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  role: Role = CANDIDATE
+  timezone: String = "UTC"
+  locale: String = "en"
+}
+
+input UpdateUserInput {
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  timezone: String
+  locale: String
+  avatarUrl: String
+}
+
+extend type Query {
+  # Get current user
+  me: User
+  
+  # Get user by ID (admin only)
+  user(id: ID!): User
+  
+  # Search users (admin only)
+  users(
+    limit: Int = 20
+    offset: Int = 0
+    role: Role
+    status: UserStatus
+    search: String
+  ): UserConnection!
+}
+
+extend type Mutation {
+  # Create user (admin only)
+  createUser(input: CreateUserInput!): User!
+  
+  # Update user profile
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+  
+  # Update user status (admin only)
+  updateUserStatus(id: ID!, status: UserStatus!): User!
+}
+
+type UserConnection {
+  nodes: [User!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}

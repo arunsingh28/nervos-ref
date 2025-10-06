@@ -1,0 +1,21 @@
+type Query {
+  # Health check endpoint
+  health: HealthStatus!
+}
+
+type Mutation {
+  # Placeholder mutation
+  _empty: String
+}
+
+# Common scalar types
+scalar Date
+scalar DateTime
+scalar JSON
+
+# Health check types
+type HealthStatus {
+  status: String!
+  uptime: Float!
+  timestamp: String!
+}

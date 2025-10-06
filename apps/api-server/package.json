@@ -1,0 +1,57 @@
+{
+  "name": "@nervos/api-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "keywords": [
+    "nervos",
+    "api",
+    "server",
+    "graphql",
+    "rest",
+    "fastify",
+    "typescript",
+    "microservices"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "build:dev": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "test": "node --test",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix"
+  },
+  "dependencies": {
+    "@arunify/logger": "^0.0.3",
+    "@fastify/autoload": "^6.3.1",
+    "@fastify/compress": "^6.5.0",
+    "@fastify/cors": "^9.0.1",
+    "@fastify/helmet": "^11.1.1",
+    "@fastify/multipart": "^8.3.1",
+    "@fastify/rate-limit": "^9.1.0",
+    "@graphql-tools/load-files": "^7.0.1",
+    "@graphql-tools/merge": "^9.1.1",
+    "@graphql-tools/schema": "^10.0.25",
+    "@nervos/auth": "workspace:*",
+    "@nervos/database": "workspace:*",
+    "@nervos/graphql-schema": "workspace:*",
+    "@nervos/shared": "workspace:*",
+    "drizzle-orm": "^0.29.5",
+    "fastify": "^4.29.1",
+    "fastify-plugin": "^5.0.1",
+    "graphql": "^16.11.0",
+    "graphql-query-complexity": "^0.12.0",
+    "mercurius": "^13.4.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "undici": "^5.29.0"
+    }
+  }
+}

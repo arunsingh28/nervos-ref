@@ -1,0 +1,206 @@
+type Candidate {
+  id: ID!
+  email: String!
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  currentTitle: String
+  currentCompany: String
+  experienceLevel: ExperienceLevel
+  totalExperience: Float
+  resumeUrl: String
+  portfolioUrl: String
+  linkedinUrl: String
+  githubUrl: String
+  skills: [Skill!]!
+  status: CandidateStatus!
+  jobPreferences: JobPreferences
+  salaryExpectations: SalaryExpectations
+  availability: Availability
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  lastActiveAt: DateTime
+}
+
+# UPDATED: Added INTERN level
+enum ExperienceLevel {
+  INTERN
+  ENTRY
+  JUNIOR
+  MID
+  SENIOR
+  LEAD
+  PRINCIPAL
+}
+
+enum CandidateStatus {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+}
+
+type Skill {
+  name: String!
+  category: String!
+  proficiencyLevel: ProficiencyLevel!
+  yearsOfExperience: Int
+  lastUsed: String
+}
+
+enum ProficiencyLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+type JobPreferences {
+  jobTypes: [String!]!
+  workModes: [String!]!
+  industries: [String!]!
+  locations: [String!]!
+  companySizes: [String!]!
+  noticePeriod: Int!
+  immediateStart: Boolean!
+}
+
+type SalaryExpectations {
+  currency: String!
+  minSalary: Float!
+  maxSalary: Float!
+  negotiable: Boolean!
+  includesBenefits: Boolean!
+  salaryType: SalaryType!
+}
+
+enum SalaryType {
+  ANNUAL
+  MONTHLY
+  HOURLY
+}
+
+type Availability {
+  timezone: String!
+  preferredDays: [String!]!
+  preferredTimes: [TimeSlot!]!
+  unavailableDates: [String!]!
+  noticePeriodForInterview: Int!
+}
+
+type TimeSlot {
+  start: String!
+  end: String!
+}
+
+input CreateCandidateInput {
+  email: String!
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  currentTitle: String
+  currentCompany: String
+  experienceLevel: ExperienceLevel
+  totalExperience: Float
+  resumeUrl: String
+  portfolioUrl: String
+  linkedinUrl: String
+  githubUrl: String
+  skills: [SkillInput!]
+  jobPreferences: JobPreferencesInput
+  salaryExpectations: SalaryExpectationsInput
+  availability: AvailabilityInput
+  consentForDataProcessing: Boolean!
+  consentForMarketing: Boolean = false
+}
+
+input SkillInput {
+  name: String!
+  category: String!
+  proficiencyLevel: ProficiencyLevel!
+  yearsOfExperience: Int
+  lastUsed: String
+}
+
+input JobPreferencesInput {
+  jobTypes: [String!]!
+  workModes: [String!]!
+  industries: [String!]!
+  locations: [String!]!
+  companySizes: [String!]!
+  noticePeriod: Int!
+  immediateStart: Boolean!
+}
+
+input SalaryExpectationsInput {
+  currency: String!
+  minSalary: Float!
+  maxSalary: Float!
+  negotiable: Boolean!
+  includesBenefits: Boolean!
+  salaryType: SalaryType!
+}
+
+input AvailabilityInput {
+  timezone: String!
+  preferredDays: [String!]!
+  preferredTimes: [TimeSlotInput!]!
+  unavailableDates: [String!]!
+  noticePeriodForInterview: Int!
+}
+
+input TimeSlotInput {
+  start: String!
+  end: String!
+}
+
+extend type Query {
+  # Get candidate by ID
+  candidate(id: ID!): Candidate
+  
+  # Search candidates
+  candidates(
+    limit: Int = 20
+    offset: Int = 0
+    skills: [String!]
+    experienceLevel: [ExperienceLevel!]
+    location: [String!]
+    availability: Boolean
+    keywords: String
+  ): CandidateConnection!
+}
+
+extend type Mutation {
+  # Create candidate profile
+  createCandidate(input: CreateCandidateInput!): Candidate!
+  
+  # Update candidate profile
+  updateCandidate(id: ID!, input: UpdateCandidateInput!): Candidate!
+  
+  # Update candidate status
+  updateCandidateStatus(id: ID!, status: CandidateStatus!): Candidate!
+}
+
+input UpdateCandidateInput {
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  currentTitle: String
+  currentCompany: String
+  experienceLevel: ExperienceLevel
+  totalExperience: Float
+  resumeUrl: String
+  portfolioUrl: String
+  linkedinUrl: String
+  githubUrl: String
+  skills: [SkillInput!]
+  jobPreferences: JobPreferencesInput
+  salaryExpectations: SalaryExpectationsInput
+  availability: AvailabilityInput
+}
+
+type CandidateConnection {
+  nodes: [Candidate!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}

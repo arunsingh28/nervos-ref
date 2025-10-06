@@ -1,0 +1,96 @@
+type Company {
+  id: ID!
+  name: String!
+  email: String
+  domain: String
+  website: String
+  industry: String
+  size: String
+  gstn: String
+  panNumber: String
+  settings: JSON
+  branding: JSON
+  isActive: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  
+  # Relations
+  members: [CompanyMember!]!
+  memberCount: Int!
+}
+
+type CompanyMember {
+  id: ID!
+  user: User!
+  role: Role!  # Changed from CompanyRole to unified Role
+  isActive: Boolean!
+  joinedAt: DateTime!
+  acceptedAt: DateTime
+}
+
+# REMOVED: CompanyRole enum - now using unified Role enum
+
+input CreateCompanyInput {
+  name: String!
+  email: String
+  domain: String
+  website: String
+  industry: String
+  size: String
+  gstn: String
+  panNumber: String
+}
+
+input UpdateCompanyInput {
+  name: String
+  email: String
+  domain: String
+  website: String
+  industry: String
+  size: String
+}
+
+input InviteUserInput {
+  email: String!
+  role: Role!  # Changed from CompanyRole to unified Role
+}
+
+extend type Query {
+  # Get company by ID
+  company(id: ID!): Company
+  
+  # Get current user's companies
+  myCompanies: [Company!]!
+  
+  # Search companies (super admin only)
+  companies(
+    limit: Int = 20
+    offset: Int = 0
+    search: String
+    isActive: Boolean
+  ): CompanyConnection!
+}
+
+extend type Mutation {
+  # Create company
+  createCompany(input: CreateCompanyInput!): Company!
+  
+  # Update company
+  updateCompany(id: ID!, input: UpdateCompanyInput!): Company!
+  
+  # Invite user to company
+  inviteUserToCompany(companyId: ID!, input: InviteUserInput!): Boolean!
+  
+  # Accept company invitation
+  acceptCompanyInvitation(token: String!): CompanyMember!
+  
+  # Remove user from company
+  removeUserFromCompany(companyId: ID!, userId: ID!): Boolean!
+}
+
+type CompanyConnection {
+  nodes: [Company!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}

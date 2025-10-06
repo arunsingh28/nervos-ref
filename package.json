@@ -1,0 +1,55 @@
+{
+  "name": "nervos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@8.15.0",
+  "author": {
+    "name": "Arun Singh",
+    "email": "arunps@griphic.com"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm -r --parallel dev",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "lint:fix": "pnpm -r lint:fix",
+    "type-check": "pnpm -r type-check",
+    "clean:tsbuild": "find . -name '*.tsbuildinfo' -type f -delete",
+    "clean": "pnpm -r clean && pnpm clean:tsbuild",
+    "db:generate": "pnpm --filter database db:generate",
+    "db:migrate": "pnpm --filter database db:migrate",
+    "db:seed": "pnpm --filter database db:seed",
+    "gql:generate": "pnpm --filter graphql-schema codegen",
+    "start": "pnpm --filter api-server start",
+    "infra:up": "cd infrastructure && docker-compose -f docker/docker-compose.dev.yml up -d",
+    "infra:down": "cd infrastructure && docker-compose -f docker/docker-compose.dev.yml down",
+    "dev:all": "concurrently \"pnpm dev\" \"pnpm prepare-infra\""
+  },
+  "devDependencies": {
+    "@types/dotenv": "^8.2.3",
+    "@types/node": "^20.19.17",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.1",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "axios": "^1.12.0",
+      "undici": "^5.29.0",
+      "esbuild": "^0.25.0",
+      "hono": "^4.9.7"
+    }
+  }
+}

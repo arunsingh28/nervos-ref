@@ -1,0 +1,3 @@
+CREATE DATABASE keycloak;
+CREATE USER keycloak WITH PASSWORD 'keycloak123';
+GRANT ALL PRIVILEGES ON DATABASE keycloak TO keycloak;

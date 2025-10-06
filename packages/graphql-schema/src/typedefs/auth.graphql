@@ -1,0 +1,88 @@
+type AuthTokens {
+  accessToken: String!
+  refreshToken: String!
+  expiresIn: Int!
+  tokenType: String!
+}
+
+type LoginResponse {
+  success: Boolean!
+  user: User!
+  tokens: AuthTokens!
+  message: String
+}
+
+type LogoutResponse {
+  success: Boolean!
+  message: String!
+}
+
+type AuthStatus {
+  isAuthenticated: Boolean!
+  user: User
+  permissions: [String!]!
+  roles: [String!]!
+}
+
+# Input Types
+input LoginInput {
+  email: String!
+  password: String!
+  rememberMe: Boolean = false
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  timezone: String = "IST"
+  locale: String = "en"
+}
+
+input RefreshTokenInput {
+  refreshToken: String!
+}
+
+input UpdateProfileInput {
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  avatarUrl: String
+  timezone: String
+  locale: String
+}
+
+# Queries - Only add auth-specific queries, don't duplicate user queries
+extend type Query {
+  # Get authentication status
+  authStatus: AuthStatus!
+}
+
+# Mutations - Only auth-specific mutations
+extend type Mutation {
+  # Public: Login with email/password
+  login(input: LoginInput!): LoginResponse!
+  
+  # Public: Register new account
+  register(input: RegisterInput!): LoginResponse!
+  
+  # Authenticated: Refresh access token
+  refreshToken(input: RefreshTokenInput!): AuthTokens!
+  
+  # Authenticated: Logout current session
+  logout: LogoutResponse!
+  
+  # Public: Request password reset
+  requestPasswordReset(email: String!): Boolean!
+  
+  # Public: Confirm password reset
+  confirmPasswordReset(token: String!, newPassword: String!): Boolean!
+  
+  # Public: Verify email
+  verifyEmail(token: String!): Boolean!
+  
+  # Public: Resend email verification
+  resendEmailVerification(email: String!): Boolean!
+}

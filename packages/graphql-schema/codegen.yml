@@ -1,0 +1,35 @@
+schema: 'src/typedefs/**/*.graphql'
+
+# generates TypeScript types based on the GraphQL schema
+generates:
+  src/generated/types.ts:
+    plugins: 
+      - typescript
+    config:
+      scalars:
+        DateTime: string
+        Date: Date
+        JSON: { [key: string]: any }
+      avoidOptionals: 
+        field: true
+        inputValue: false
+        object: false
+        defaultValue: false
+      maybeValue: T | null  
+
+# generates resolvers types based on the GraphQL schema
+  src/generated/resolvers-types.ts:
+    plugins:
+      - typescript
+    config:
+      scalars: 
+        DateTime: string
+        Date: Date
+        JSON: { [key: string]: any }
+      enumsAsTypes: true
+      onlyOperationTypes: false
+      typePrefix: 'GQL'
+
+hooks:
+  afterOneFileWrite:
+    - prettier --write        
